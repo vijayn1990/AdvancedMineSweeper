@@ -1,0 +1,84 @@
+<html>
+<body>
+    Level Selector: <select id="levelSelector" onchange="fetchBombsList()">
+            <option value="">Select Difficulty</option>
+            <option value="easy" label="easy">Easy</option>
+            <option value="medium" label="medium"> Medium</option>
+            <option value="hard" label="hard">hard</option>            
+    </select>
+
+        <select id="bombsList" onchange="displaySelectedBombsCount()">
+            <option value="" label="">Select Number of Bombs</option>
+        </select>
+
+        <button id="enableGameButton" type="submit" onclick="validateLevelSelection()" disabled>Fetch the Mine</button>
+<label id="selectedCount"></label>
+    </body>
+</html>
+
+
+<script type="text/javascript">
+    let bombsCountAvailable={
+            easy: ["10","20"],
+            medium: ["10","20","30","40","50"],
+            hard: ["25","50","75","100"]
+        };
+
+        let selectedLevel= document.getElementById("levelSelector");
+        let bombsSelected= document.getElementById("bombsList");
+        
+        
+    function fetchBombsList()
+    {
+        //displaying level selected by player
+        console.log("Level selected: "+ document.getElementById("levelSelector").value);
+
+        // adding option tag to the existing picklist
+        bombsSelected.innerHTML='<option value=""> Select number of Bombs </option>';
+        
+        let levelSelectedByPlayer= selectedLevel.value;
+
+        if(levelSelectedByPlayer)
+        {
+            let bombsCount=bombsCountAvailable[levelSelectedByPlayer];
+            bombsCount.forEach(function(level){
+                let option=document.createElement("option");
+                option.value=level;
+                option.text=level;
+
+                bombsSelected.appendChild(option);
+
+            });
+        }       
+    }
+    function displaySelectedBombsCount()
+    {
+        console.log("Number of bombs selected: "+ document.getElementById("bombsList").value);
+
+        console.log("bombs count: "+(document.getElementById("bombsList").value).length);
+
+        if((document.getElementById("bombsList").value).length>0)
+        {
+
+            console.log("enable game");
+            document.getElementById("enableGameButton").disabled= false;          
+        }
+        else
+        {
+            console.log("disable game");
+            document.getElementById("enableGameButton").disabled= true;          
+        }         
+        
+    }
+    function validateLevelSelection()
+    {
+        console.log(selectedLevel.value);
+        console.log('webPages/'+selectedLevel.value+'LevelV2.html');
+
+        const params=new URLSearchParams({numberOfBombs:bombsSelected.value});
+        console.log('webPages/'+selectedLevel.value+`LevelV2.html?${params.toString()}`);
+
+        window.open('webPages/'+selectedLevel.value+`LevelV2.html?${params.toString()}`);
+    }
+        
+</script>
